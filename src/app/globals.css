@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Softlanding animated clouds */
+:root {
+  --softlanding-scroll: 0;
+}
+
+.softlanding-cloud {
+  position: fixed;
+  top: 10%;
+  width: 260px;
+  height: 120px;
+  background:
+    radial-gradient(circle at 20% 40%, rgba(255, 255, 255, 0.9), transparent 65%),
+    radial-gradient(circle at 60% 35%, rgba(255, 255, 255, 0.85), transparent 60%),
+    radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.9), transparent 60%);
+  opacity: 0.7;
+  filter: blur(0.5px);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: -1;
+  animation-name: softlandingFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transform: translateY(calc(var(--softlanding-scroll) * 12px));
+}
+
+.softlanding-cloud-1 {
+  top: 8%;
+  left: -30%;
+  animation-duration: 60s;
+}
+
+.softlanding-cloud-2 {
+  top: 40%;
+  left: -20%;
+  width: 320px;
+  height: 150px;
+  opacity: 0.6;
+  animation-duration: 80s;
+  animation-delay: -20s;
+}
+
+.softlanding-cloud-3 {
+  top: 72%;
+  left: -25%;
+  width: 260px;
+  height: 120px;
+  opacity: 0.55;
+  animation-duration: 70s;
+  animation-delay: -40s;
+}
+
+@keyframes softlandingFloat {
+  from {
+    transform: translateX(0) translateY(calc(var(--softlanding-scroll) * 12px));
+  }
+  to {
+    transform: translateX(140vw) translateY(calc(var(--softlanding-scroll) * 12px));
+  }
+}
+
